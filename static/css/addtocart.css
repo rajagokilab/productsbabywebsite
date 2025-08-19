@@ -1,0 +1,35 @@
+  body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        /* Custom styles for the coupon input and button */
+        .coupon-input {
+            border: 2px solid #E6F5FF;
+        }
+        .coupon-input:focus {
+            outline: none;
+            border-color: #00B4D8;
+        }
+        /* Custom styles for the quantity input */
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { 
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        /* New custom styling for the quantity buttons */
+        .quantity-button {
+            transition: all 0.2s ease-in-out;
+            color: #0077B6;
+        }
+        .quantity-button:hover {
+            color: #00B4D8;
+        }
+        /* Style the remove button */
+        .remove-button {
+            transition: color 0.2s;
+            color: #D32F2F;
+        }
+        .remove-button:hover {
+            color: #B71C1C;
+        }

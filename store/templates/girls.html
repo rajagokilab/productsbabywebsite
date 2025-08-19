@@ -1,0 +1,376 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Girl's Fashion</title>
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+        /* Define a custom font family */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        /* Custom shadow for the header */
+        .shadow-custom-blue {
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+        }
+
+        /* Keyframes for the card entry animations */
+        @keyframes card-slide-from-bottom {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Class to apply the initial state and animation */
+        .product-card-initial {
+            opacity: 0;
+        }
+
+        .animate-card-from-bottom {
+            animation: card-slide-from-bottom 0.5s ease-out forwards;
+        }
+
+        /* Main product card styling */
+        .new-product-card {
+            width: 260px;
+            border: 1px solid #44c4ff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            background-color: white;
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            margin: 0 auto;
+        }
+
+        .new-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .new-product-image {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .new-product-image img {
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .new-product-card:hover .new-product-image img {
+            transform: scale(1.05);
+        }
+
+        .new-tag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #00bfff;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 8px;
+            border-radius: 0 0 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .new-product-card:hover .new-tag {
+            background-color: #0077B6;
+        }
+
+
+        .new-product-details {
+            background-color: #bde9f7;
+            border-radius: 0 0 12px 10px;
+            padding: 15px 20px 0;
+            position: relative;
+              clip-path: path("M0,0 H160 Q190,0 190,25 Q190,50 220,50 H260 V100 H0 Z");
+
+            /* clip-path: path("M0,20 C 40,0, 120,0, 160,20 C 200,40, 240,40, 260,20 V100 H0 Z"); */
+            z-index: 1;
+            /* margin-top: -20px; */
+        }
+
+        .new-product-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #1a202c;
+        }
+
+        .stars {
+            font-size: 16px;
+            color: gold;
+            margin-bottom: 5px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #6b7280;
+            font-weight: bold;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 16px;
+            color: #0d3856;
+        }
+
+        .buy-btn {
+            position: absolute;
+            right: 5px;
+            bottom: 60px;
+            background: linear-gradient(to right, #00B4D8, #0077B6);
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-size: 14px;
+            z-index: 5;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb and Filter Section -->
+    <section class="py-4 px-4 bg-white shadow-sm md:px-8">
+        <div class="container max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center relative">
+            <!-- Breadcrumbs -->
+            <nav class="text-gray-500 text-sm md:text-base mb-4 md:mb-0">
+                <a href="{% url 'home' %}" class="hover:text-sky-500">Home</a>
+                <span class="mx-2">></span>
+                <a href="#" class="hover:text-sky-500">Products</a>
+                <span class="mx-2">></span>
+                <span class="font-semibold text-gray-700">Girl's Fashion</span>
+            </nav>
+            <!-- Filter Button and Dropdown -->
+            <div class="relative">
+                <button id="filter-button" class="flex items-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-full shadow-md transition-all duration-200 hover:bg-gray-200 hover:shadow-lg">
+                    <span class="text-base">Filter</span>
+                    <i class="fas fa-filter text-sm"></i>
+                </button>
+                <!-- Filter Dropdown Menu -->
+                <div id="filter-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl hidden z-20">
+                    <div class="py-2">
+                        <!-- Added data-range attribute to store price data -->
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" data-range="100-1000">Price (₹100-₹1000)</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" data-range="1000-1500">Price (₹1000-₹1500)</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" data-range="1500-2000">Price (₹1500-₹2000)</a>
+                        <!-- New 'Show All' option to reset the filter -->
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" data-range="all">Show All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section id="products-grid-container" class="py-12 px-4 md:px-8 opacity-0 bg-white">
+        <div class="container max-w-7xl mx-auto">
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8 justify-items-center">
+                <!-- Product cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Data object containing all product information
+        const products = [
+            {
+                key: "diaperPants",
+                name: "Halemons floral",
+                price: "680",
+                mrp: "800",
+                image: "{% static 'images/24.png' %}",
+                stars: 4
+            },
+            {
+                key: "proBabySoap",
+                name: "Halemons Victoria",
+                price: "320",
+                mrp: "470",
+                image: "{% static 'images/25.png' %}",
+                stars: 5
+            },
+            {
+                key: "superCutes",
+                name: "Newborn Cutie",
+                price: "350",
+                mrp: "500",
+                image: "{% static 'images/26.png' %}",
+                stars: 5
+            },
+            {
+                key: "freshLotion",
+                name: "Fareto Baby",
+                price: "250",
+                mrp: "350",
+                image: "{% static 'images/27.png' %}",
+                stars: 5
+            },
+            {
+                key: "nightDry",
+                name: "Zibuyu",
+                price: "420",
+                mrp: "600",
+                image: "{% static 'images/28.png' %}",
+                stars: 5
+            },
+            {
+                key: "babyWipes",
+                name: "Poppes",
+                price: "180",
+                mrp: "250",
+                image: "{% static 'images/29.png' %}",
+                stars: 5
+            }
+        ];
+        
+        /**
+         * Saves product details to localStorage and navigates to the checkout page.
+         * @param {string} productKey - The unique key of the selected product.
+         */
+        function goToCheckout(productKey) {
+            const product = products.find(p => p.key === productKey);
+            if (!product) {
+                console.error('Product not found!');
+                return;
+            }
+            
+            // Convert the product object to a JSON string and save it to localStorage
+            localStorage.setItem('checkoutProduct', JSON.stringify(product));
+
+            // Navigate to the checkout page using an absolute path to the checkout URL
+            window.location.href = '/checkout/';
+        }
+
+        // Get the products grid container
+        const gridContainer = document.getElementById('products-grid');
+
+        /**
+         * Renders product cards into the grid based on a filtered array.
+         * @param {Array} filteredProducts - The array of products to render.
+         */
+        function renderProducts(filteredProducts) {
+            // Clear any existing cards
+            gridContainer.innerHTML = '';
+
+            if (filteredProducts.length === 0) {
+                // Display a message if no products are found
+                gridContainer.innerHTML = `<p class="text-center text-xl text-gray-500 col-span-full">No products found in this range.</p>`;
+                return;
+            }
+
+            // Generate and append new product cards
+            filteredProducts.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'new-product-card product-card-initial';
+                card.innerHTML = `
+                    <div class="new-product-image">
+                        <span class="new-tag">NEW</span>
+                        <img src="${product.image}" alt="${product.name}" />
+                    </div>
+                    <button onclick="goToCheckout('${product.key}')" class="buy-btn">Buy</button>
+                    <div class="new-product-details">
+                        <h2 class="new-product-title">${product.name}</h2>
+                        <div class="stars">
+                            ${'<i class="fas fa-star text-yellow-400"></i>'.repeat(product.stars)}
+                        </div>
+                        <div>
+                            <span class="old-price">MRP ₹${product.mrp}</span>
+                            <span class="price">Price ₹${product.price}</span>
+                        </div>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+
+                // Stagger the animations for a nice effect
+                setTimeout(() => {
+                    card.classList.remove('product-card-initial');
+                    card.classList.add('animate-card-from-bottom');
+                }, index * 150);
+            });
+        }
+        
+        // Initial rendering of all products on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+            // Animate the main grid container to fade in
+            document.getElementById('products-grid-container').classList.remove('opacity-0');
+        });
+
+        // Filter dropdown toggle logic
+        const filterButton = document.getElementById('filter-button');
+        const filterDropdown = document.getElementById('filter-dropdown');
+        const filterLinks = filterDropdown.querySelectorAll('a');
+
+        filterButton.addEventListener('click', () => {
+            filterDropdown.classList.toggle('hidden');
+        });
+
+        // Add event listeners to each filter link
+        filterLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent default link behavior
+                const range = e.target.dataset.range;
+                filterDropdown.classList.add('hidden'); // Hide the dropdown
+
+                if (range === 'all') {
+                    // If 'Show All' is clicked, render all products
+                    renderProducts(products);
+                    return;
+                }
+
+                // Parse the min and max values from the data-range attribute
+                const [min, max] = range.split('-').map(Number);
+                
+                // Filter the products array
+                const filteredProducts = products.filter(product => {
+                    const price = Number(product.price);
+                    return price >= min && price <= max;
+                });
+                
+                // Render the filtered products
+                renderProducts(filteredProducts);
+            });
+        });
+
+        // Close dropdown on outside click
+        document.addEventListener('click', (e) => {
+            if (!filterButton.contains(e.target) && !filterDropdown.contains(e.target)) {
+                filterDropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

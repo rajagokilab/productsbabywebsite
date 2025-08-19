@@ -1,0 +1,77 @@
+      body {
+        background-color: white;
+            font-family: 'Inter', sans-serif;
+            /* overflow-x: hidden;  */
+        }
+
+        /* --- Keyframe Animations (Made faster) --- */
+
+        /* Animation for the logo sliding in from the top */
+        @keyframes slide-in-top {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Animation for the logo name sliding in from the right */
+        @keyframes slide-in-right {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* New animation for the main 'About Us' content coming from the left-bottom */
+        @keyframes slide-in-left-bottom {
+            from {
+                transform: translate(-100%, 100%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+        }
+
+        /* New animation for the 'What Makes Us Different' content coming from the right-bottom */
+        @keyframes slide-in-right-bottom {
+            from {
+                transform: translate(100%, 100%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+        }
+        
+        /* Classes to apply the animations */
+        .animate-slide-top {
+            animation: slide-in-top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        .animate-slide-right {
+            animation: slide-in-right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+        
+        .animate-slide-left-bottom {
+            animation: slide-in-left-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        .animate-slide-right-bottom {
+            animation: slide-in-right-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        /* To prevent elements from being visible before the animation starts */
+        .initial-hidden {
+            opacity: 0;
+        }

@@ -1,0 +1,313 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products - Gentle Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+    }
+
+    .product-card-initial {
+      opacity: 0;
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fade-in-up 0.8s ease-out forwards;
+    }
+
+    @keyframes card-slide-from-bottom {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes card-slide-from-top {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes card-slide-from-left-bottom {
+      from {
+        opacity: 0;
+        transform: translate(-100px, 50px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+    }
+
+    @keyframes card-slide-from-right {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes card-slide-from-left {
+      from {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-card-from-bottom {
+      animation: card-slide-from-bottom 0.5s ease-out forwards;
+    }
+    .animate-card-from-top {
+      animation: card-slide-from-top 0.5s ease-out forwards;
+    }
+    .animate-card-from-left-bottom {
+      animation: card-slide-from-left-bottom 0.5s ease-out forwards;
+    }
+    .animate-card-from-right {
+      animation: card-slide-from-right 0.5s ease-out forwards;
+    }
+    .animate-card-from-left {
+      animation: card-slide-from-left 0.5s ease-out forwards;
+    }
+
+    .new-product-card {
+      width: 260px;
+      border: 1px solid #08a4f1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 6px rgba(12, 180, 246, 0.1);
+      background-color: white;
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .new-product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .new-product-image {
+      position: relative;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .new-product-image img {
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .new-product-card:hover .new-product-image img {
+      transform: scale(1.05);
+    }
+
+    .new-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: #00bfff;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 8px;
+      border-radius: 0 0 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .new-product-card:hover .new-tag {
+      background-color: #0077b6;
+    }
+
+    .new-product-details {
+      background-color: #bde9f7;
+      border-radius: 0 0 12px 12px;
+      padding: 15px 20px 0;
+      clip-path: path('M0,0 H160 Q190,0 190,25 Q190,50 220,50 H260 V100 H0 Z');
+    }
+
+    .new-product-title {
+      font-weight: bold;
+      font-size: 16px;
+      margin: 0 0 5px 0;
+    }
+
+    .stars {
+      font-size: 16px;
+      color: gold;
+      margin: 5px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    .price {
+      font-weight: bold;
+    }
+
+    .buy-btn {
+      position: absolute;
+      right: 2px;
+      bottom: 55px;
+      background: linear-gradient(to right, #00b4d8, #0077b6);
+      color: black;
+      font-weight: bold;
+      border-radius: 20px;
+      padding: 8px 15px;
+      text-decoration: none;
+      font-size: 14px;
+      z-index: 5;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .buy-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <section id="header-section" class="py-16 bg-white page-section-initial">
+    <div class="container mx-auto px-4 text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800">Best Sellers</h2>
+      <p class="text-lg text-gray-600">Everything Your Baby Needs</p>
+    </div>
+  </section>
+  <div
+    id="products-grid"
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 opacity-0 mx-auto max-w-7xl"
+  >
+    <div class="new-product-card product-card-initial">
+      <div class="new-product-image">
+        <span class="new-tag">NEW</span>
+        <img
+          src="https://placehold.co/400x400/e6f5ff/4d4d4d?text=Pro+Baby+Soap"
+          alt="Pro Baby Soap"
+        />
+      </div>
+      <a href="#" class="buy-btn">Buy</a>
+      <div class="new-product-details">
+        <h2 class="new-product-title">Pro Baby Soap</h2>
+        <div class="stars">★★★★★</div>
+        <div>
+          <span class="old-price">MRP ₹470.00</span>
+          <span class="price">Price ₹320.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="new-product-card product-card-initial">
+      <div class="new-product-image">
+        <span class="new-tag">NEW</span>
+        <img
+          src="https://placehold.co/400x400/e6f5ff/4d4d4d?text=Pampers+Super+Cute"
+          alt="Pampers Super Cute's Pack"
+        />
+      </div>
+      <a href="#" class="buy-btn">Buy</a>
+      <div class="new-product-details">
+        <h2 class="new-product-title">Super Cute's</h2>
+        <div class="stars">★★★★☆</div>
+        <div>
+          <span class="old-price">MRP ₹500.00</span>
+          <span class="price">Price ₹450.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="new-product-card product-card-initial">
+      <div class="new-product-image">
+        <span class="new-tag">NEW</span>
+        <img
+          src="https://placehold.co/400x400/e6f5ff/4d4d4d?text=Pampers+Moe+Premium"
+          alt="Pampers Moe Premium Diapers"
+        />
+      </div>
+      <a href="#" class="buy-btn">Buy</a>
+      <div class="new-product-details">
+        <h2 class="new-product-title">Moe Premium</h2>
+        <div class="stars">★★★★★</div>
+        <div>
+          <span class="old-price">MRP ₹1044.00</span>
+          <span class="price">Price ₹700.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const productsGrid = document.getElementById('products-grid');
+
+      setTimeout(() => {
+        productsGrid.classList.remove('opacity-0');
+        productsGrid.classList.add('animate-fade-in-up');
+
+        setTimeout(() => {
+          const productCards = document.querySelectorAll('.product-card-initial');
+          const animationClasses = [
+            'animate-card-from-bottom',
+            'animate-card-from-top',
+            'animate-card-from-left-bottom',
+            'animate-card-from-top',
+            'animate-card-from-right',
+            'animate-card-from-left',
+          ];
+
+          productCards.forEach((card, index) => {
+            setTimeout(() => {
+              card.classList.remove('product-card-initial');
+              if (animationClasses[index]) {
+                card.classList.add(animationClasses[index]);
+              }
+            }, index * 50);
+          });
+        }, 500);
+      }, 300);
+    };
+  </script>
+</body>
+</html>

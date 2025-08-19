@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Product Details</title>
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* Define a custom font family */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A light, soft background */
+        }
+        .container {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+        .buy-now-btn {
+            background-image: linear-gradient(to right, #00B4D8 0%, #0077B6 100%);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .buy-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.4);
+        }
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .quantity-btn {
+            background-color: #e2e8f0;
+            color: #4a5568;
+            border-radius: 9999px; /* Fully rounded */
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .quantity-btn:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.1);
+        }
+        /* Style for the confirmation message box */
+        #confirmation-message {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #22c55e; /* Green-500 */
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+            z-index: 1000;
+        }
+        #confirmation-message.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Main container for the checkout page content -->
+<div id="checkout-container" class="container mx-auto px-4 py-8 md:py-12 max-w-7xl opacity-0 ">
+    <!-- Breadcrumb section -->
+    <nav class="text-gray-500 text-sm md:text-base mb-6">
+        <a href="#" class="hover:text-sky-500">Home</a>
+        <span class="mx-2">></span>
+        <a href="#" class="hover:text-sky-500">Products</a>
+        <span class="mx-2">></span>
+        <span class="font-semibold text-gray-700">Check Out</span>
+    </nav>
+
+    <!-- Main product details card -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden p-6 md:p-10">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Left section: Product images -->
+            <div class="lg:w-1/2 flex flex-col items-center">
+                <!-- Main product image -->
+                <div class="relative w-full overflow-hidden rounded-xl shadow-lg mb-4 bg-gray-100 p-4">
+                    <img id="main-product-image" src="https://placehold.co/500x500/e6f5ff/4d4d4d?text=Product+Image" alt="Main product image" class="w-full h-auto rounded-lg">
+                </div>
+                <!-- Thumbnail gallery (optional, can be populated dynamically) -->
+                <div class="flex gap-2">
+                    <img src="{% static 'images/51.png' %}" alt="Thumbnail 1" class="w-20 h-20 rounded-lg cursor-pointer hover:border-2 hover:border-sky-500 transition-all">
+                    <img src="{% static 'images/29.png' %}" alt="Thumbnail 2" class="w-20 h-20 rounded-lg cursor-pointer hover:border-2 hover:border-sky-500 transition-all">
+                    <img src="{% static 'images/32.png' %}" alt="Thumbnail 3" class="w-20 h-20 rounded-lg cursor-pointer hover:border-2 hover:border-sky-500 transition-all">
+                </div>
+            </div>
+
+            <!-- Right section: Product details -->
+            <div class="lg:w-1/2 flex flex-col justify-start">
+                <h1 id="product-name" class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Product Name</h1>
+                <div class="flex items-center gap-2 mb-4 text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="text-gray-500 text-sm ml-2">(18 Reviews)</span>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed">Give your baby the gentle care they deserve with our premium baby products. Crafted for all-day comfort and protection, designed with ultra-soft, breathable materials. These products keep your little one dry, happy, and rash-free. The super-absorbent core locks in moisture for up to 12 hours of leak-free protection.</p>
+                
+                <!-- Quantity controls -->
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="text-gray-700 font-semibold">Quantity:</span>
+                    <div class="flex items-center gap-2">
+                        <button id="decrease-btn" class="quantity-btn" onclick="updateQuantity(-1)">-</button>
+                        <span id="quantity-display" class="text-xl font-bold text-gray-800 w-8 text-center">1</span>
+                        <button id="increase-btn" class="quantity-btn" onclick="updateQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Price and Buy button section -->
+                <div class="flex flex-col md:flex-row items-center justify-between mb-6">
+                    <div>
+                        <span id="product-mrp" class="text-gray-400 text-lg line-through mr-2">MRP ₹0.00</span>
+                        <span id="product-price" class="text-2xl md:text-3xl font-bold text-sky-600">Sale Price ₹0.00</span>
+                    </div>
+<button class="buy-now-btn px-6 py-3 text-white font-bold rounded-full shadow-lg mt-4 md:mt-0" onclick="buyNow()">Buy Now</button>
+                </div>
+
+                <!-- Delivery and Return Info -->
+                <div class="flex flex-col gap-4 mt-8">
+                    <div class="flex items-start p-4 bg-gray-100 rounded-lg">
+                        <i class="fas fa-truck-fast text-sky-600 text-2xl mr-4"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Free Delivery</p>
+                            <p class="text-sm text-gray-500">Enter your postal code for Delivery Availability</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-4 bg-gray-100 rounded-lg">
+                        <i class="fas fa-undo-alt text-sky-600 text-2xl mr-4"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Return Delivery</p>
+                            <p class="text-sm text-gray-500">Free 7 Days Delivery Returns. <a href="#" class="text-sky-500 hover:underline">Details</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Message Box -->
+<div id="confirmation-message" class="text-center">
+    Product added to cart!
+</div>
+
+<script>
+    // Global variables to store the original product data and current quantity
+    let selectedProduct = null;
+    let currentQuantity = 1;
+
+    // A sample product object to use if no data is found in localStorage.
+    // This makes the page functional as a standalone file.
+    const sampleProduct = {
+        name: "Premium Baby Diapers",
+        image: "https://placehold.co/500x500/e6f5ff/4d4d4d?text=Baby+Diapers",
+        price: 399.00,
+        mrp: 450.00,
+    };
+
+    /**
+     * This script retrieves the product data from localStorage and populates the page.
+     * If no product data is found, it uses a sample product to display.
+     */
+    window.onload = function() {
+        // Retrieve the product data from localStorage
+        const storedProduct = localStorage.getItem('checkoutProduct');
+        const checkoutContainer = document.getElementById('checkout-container');
+
+        if (storedProduct) {
+            // Parse the JSON string back into a JavaScript object
+            selectedProduct = JSON.parse(storedProduct);
+            
+            // Check if the product data is valid before populating
+            if (selectedProduct && selectedProduct.name && selectedProduct.price && selectedProduct.mrp) {
+                // Update the DOM with the product information
+                document.getElementById('product-name').textContent = selectedProduct.name;
+                document.getElementById('main-product-image').src = selectedProduct.image;
+                
+                // Call the function to update prices based on the initial quantity
+                updatePriceDisplay();
+                
+                // Add the fade-in animation
+                checkoutContainer.classList.remove('opacity-0');
+            } else {
+                // Handle case where data is incomplete or corrupted by using the sample data
+                selectedProduct = sampleProduct;
+                document.getElementById('product-name').textContent = selectedProduct.name;
+                document.getElementById('main-product-image').src = selectedProduct.image;
+                updatePriceDisplay();
+                checkoutContainer.classList.remove('opacity-0');
+            }
+        } else {
+            // Handle case where no product data is in localStorage by using the sample data
+            selectedProduct = sampleProduct;
+            document.getElementById('product-name').textContent = selectedProduct.name;
+            document.getElementById('main-product-image').src = selectedProduct.image;
+            updatePriceDisplay();
+            checkoutContainer.classList.remove('opacity-0');
+        }
+    };
+    
+    /**
+     * Updates the quantity and recalculates the total price.
+     * @param {number} change - The amount to change the quantity by (+1 or -1).
+     */
+    function updateQuantity(change) {
+        currentQuantity += change;
+        
+        // Ensure quantity doesn't go below 1
+        if (currentQuantity < 1) {
+            currentQuantity = 1;
+        }
+        
+        // Update the quantity display and prices
+        document.getElementById('quantity-display').textContent = currentQuantity;
+        updatePriceDisplay();
+    }
+    
+    /**
+     * Recalculates and updates the displayed prices based on the current quantity.
+     */
+    function updatePriceDisplay() {
+        if (!selectedProduct) return;
+        
+        const originalPrice = parseFloat(selectedProduct.price);
+        const originalMrp = parseFloat(selectedProduct.mrp);
+        
+        const totalPrice = originalPrice * currentQuantity;
+        const totalMrp = originalMrp * currentQuantity;
+        
+        // Update the text content of the price elements
+        document.getElementById('product-price').textContent = `Sale Price ₹${totalPrice.toFixed(2)}`;
+        document.getElementById('product-mrp').textContent = `MRP ₹${totalMrp.toFixed(2)}`;
+    }
+
+    /**
+     * Adds the current product with its quantity to the cart stored in localStorage.
+     */
+    function addToCart() {
+        if (!selectedProduct) {
+            console.error("No product selected to add to cart.");
+            return;
+        }
+        
+        // Retrieve existing cart from localStorage or initialize an empty array
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        
+        // Create an object for the item to be added to the cart
+        const itemToAdd = {
+            ...selectedProduct,
+            quantity: currentQuantity,
+            totalPrice: parseFloat(selectedProduct.price) * currentQuantity,
+        };
+        
+        // Check if the item already exists in the cart using the product name as the identifier
+        const existingItemIndex = cart.findIndex(item => item.name === itemToAdd.name);
+        
+        if (existingItemIndex !== -1) {
+            // If it exists, update the quantity and total price
+            cart[existingItemIndex].quantity += currentQuantity;
+            cart[existingItemIndex].totalPrice += itemToAdd.totalPrice;
+        } else {
+            // If not, add the new item to the cart
+            cart.push(itemToAdd);
+        }
+        
+        // Save the updated cart back to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Show a temporary confirmation message to the user
+        showConfirmationMessage("Product added to cart!");
+    }
+    
+    /**
+     * Displays a temporary confirmation message.
+     * @param {string} message - The message to display.
+     */
+    function showConfirmationMessage(message) {
+        const messageBox = document.getElementById('confirmation-message');
+        messageBox.textContent = message;
+        messageBox.classList.add('show');
+        
+        // Hide the message after a few seconds
+        setTimeout(() => {
+            messageBox.classList.remove('show');
+        }, 3000); // 3 seconds
+    }
+    function buyNow() {
+    addToCart(); // first add item to localStorage
+    window.location.href = "/addtocart/"; // go to Django cart page
+}
+
+
+</script>
+
+</body>
+</html>
+{% endblock %}

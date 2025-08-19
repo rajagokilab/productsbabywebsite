@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products - Gentle Care</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+      body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Custom blue shadow for the product cards, now lighter */
+        .shadow-custom-blue {
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+        }
+        
+        /* --- Animation for the main grid container --- */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Class to apply the main container animation */
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+
+        /* --- Animations for individual cards --- */
+        @keyframes card-slide-from-bottom {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-slide-from-top {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-slide-from-left-bottom {
+            from { opacity: 0; transform: translate(-100px, 50px); }
+            to { opacity: 1; transform: translate(0, 0); }
+        }
+
+        @keyframes card-slide-from-right {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes card-slide-from-left {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Classes to apply the specific animations with a faster duration */
+        .animate-card-from-bottom { animation: card-slide-from-bottom 0.5s ease-out forwards; }
+        .animate-card-from-top { animation: card-slide-from-top 0.5s ease-out forwards; }
+        .animate-card-from-left-bottom { animation: card-slide-from-left-bottom 0.5s ease-out forwards; }
+        .animate-card-from-right { animation: card-slide-from-right 0.5s ease-out forwards; }
+        .animate-card-from-left { animation: card-slide-from-left 0.5s ease-out forwards; }
+
+        /* Initial state of the product card before the animation */
+        .product-card-initial {
+            opacity: 0;
+        }
+        
+        /* --- New animations for the whole page sections --- */
+        @keyframes fade-in-down {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-down {
+            animation: fade-in-down 0.8s ease-out forwards;
+        }
+
+        /* Initial state for page sections */
+        .page-section-initial {
+            opacity: 0;
+        }
+
+        /* New custom CSS for the product card design with hover animation */
+        .new-product-card {
+            width: 260px;
+            border: 1px solid #0f9fe7;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            background-color: white;
+            position: relative;
+            /* Increased transition duration for a smoother effect */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Hover animation for the product card, made more prominent */
+        .new-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .new-product-image {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            width: auto;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .new-product-image img {
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover animation for the image inside the card */
+        .new-product-card:hover .new-product-image img {
+            transform: scale(1.05);
+        }
+
+        .new-tag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #00bfff;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 8px;
+            border-radius: 0 0 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hover animation for the new tag */
+        .new-product-card:hover .new-tag {
+            background-color: #0077B6;
+        }
+
+        /* Updated clip-path for a larger curve */
+        .new-product-details {
+            background-color: #bde9f7;
+            border-radius: 0 0 12px 12px;
+            /* Changed padding to remove padding from the bottom */
+            padding: 15px 20px 0;
+            clip-path: path("M0,0 H160 Q190,0 190,25 Q190,50 220,50 H260 V100 H0 Z");
+        }
+
+        .new-product-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin: 0 0 5px 0;
+        }
+
+        .stars {
+            font-size: 16px;
+            color: gold;
+            /* margin: 5px 0; */
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: gray;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        /* Polished Buy Button styles */
+        .buy-btn {
+            position: absolute;
+            right: 6px;
+            bottom: 35px; /* Adjusted bottom position for better alignment */
+            background: linear-gradient(to right, #00B4D8, #0077B6);
+            color: BLACK;
+            font-weight: bold;
+            border-radius: 20px;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-size: 14px;
+            z-index: 5;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+  </style>
+</head>
+<body class="bg-white font-inter">
+
+  <section id="header-section" class="py-16 bg-white page-section-initial">
+    <div class="container mx-auto px-4 text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800">Featured Categories</h2>
+      <p class="text-lg text-gray-600">Everything Your Baby Needs</p>
+    </div>
+  </section>
+
+  <!-- Products Grid Section -->
+  <section id="products-grid" class="container mx-auto px-4 opacity-0">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Product Card 1 -->
+      <div class="new-product-card product-card-initial">
+        <div class="new-product-image">
+          <img src="{% static 'images/56.png' %}" alt="Pro Baby Soap" />
+        </div>
+       <a href="{% url 'pampers' %}" class="buy-btn bg-blue-400 text-white w-10 h-10 flex items-center justify-center rounded-full transform transition-transform duration-200 hover:scale-120">
+  <i class="fas fa-arrow-up"></i>
+</a>
+        <div class="new-product-details">
+          <h2 class="new-product-title">Diapers&Pampers</h2>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="new-product-card product-card-initial">
+        <div class="new-product-image">
+          <img src="{% static 'images/11.png' %}" alt="Gentle Lotion" />
+        </div>
+        <a href="{% url 'girls' %}" class="buy-btn bg-blue-400 text-white w-10 h-10 flex items-center justify-center rounded-full transform transition-transform duration-200 hover:scale-120">
+  <i class="fas fa-arrow-up"></i>
+</a>
+        <div class="new-product-details">
+          <h2 class="new-product-title">Baby Dress</h2>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="new-product-card product-card-initial">
+        <div class="new-product-image">
+          <img src="{% static 'images/30.png' %}" alt="Baby Powder" />
+        </div>
+        <a href="{% url 'soap' %}" class="buy-btn bg-blue-400 text-white w-10 h-10 flex items-center justify-center rounded-full transform transition-transform duration-200 hover:scale-120">
+  <i class="fas fa-arrow-up"></i>
+</a>
+        <div class="new-product-details">
+          <h2 class="new-product-title">Baby Soap</h2>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="new-product-card product-card-initial">
+        <div class="new-product-image">
+          <img src="{% static 'images/49.png' %}" alt="Soothing Cream" />
+        </div> <a href="{% url 'stroller' %}" class="buy-btn bg-blue-400 text-white w-10 h-10 flex items-center justify-center rounded-full transform transition-transform duration-200 hover:scale-120">
+  <i class="fas fa-arrow-up"></i>
+</a>
+        <div class="new-product-details">
+          <h2 class="new-product-title">Baby Stroller</h2>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+ 
+  <script>
+    window.onload = function () {
+      const headerSection = document.getElementById('header-section');
+      const productsGrid = document.getElementById('products-grid');
+      const paginationSection = document.getElementById('pagination-section');
+
+      setTimeout(() => {
+        headerSection.classList.remove('page-section-initial');
+        headerSection.classList.add('animate-fade-in-down');
+      }, 100);
+
+      setTimeout(() => {
+        productsGrid.classList.remove('opacity-0');
+        productsGrid.classList.add('animate-fade-in-up');
+
+        setTimeout(() => {
+          const productCards = document.querySelectorAll('.product-card-initial');
+          const animationClasses = [
+            'animate-card-from-bottom',
+            'animate-card-from-top',
+            'animate-card-from-left-bottom',
+            'animate-card-from-right',
+          ];
+
+          productCards.forEach((card, index) => {
+            setTimeout(() => {
+              card.classList.remove('product-card-initial');
+              if (animationClasses[index]) {
+                card.classList.add(animationClasses[index]);
+              }
+            }, index * 50);
+          });
+        }, 500);
+      }, 300);
+    };
+  </script>
+
+</body>
+</html>

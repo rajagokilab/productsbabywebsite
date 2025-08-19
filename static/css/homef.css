@@ -1,0 +1,370 @@
+ body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+
+  body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom background to mimic the provided image */
+        .hero-bg {
+            background-image: url('images/banner.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        
+        /* Updated category card styling to match the new design with a white background and blue border */
+      
+
+       
+        
+        .testimonial-card {
+            border: 2px solid #b3e0ff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1-px rgba(0, 0, 0, 0.06);
+        }
+
+        /* FAQ Custom Styling - Modified for Dropdown Arrow */
+        .faq-details summary {
+            list-style: none; /* Hide default arrow */
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-details:not([open]) summary:hover {
+            color: #2563eb;
+        }
+
+        .faq-details summary:focus {
+            outline: none;
+            box-shadow: none;
+        }
+        
+        .faq-details-content {
+            padding-bottom: 1.5rem;
+        }
+        
+        /* New styling for the dropdown arrow */
+        .faq-chevron {
+            color: #2563eb;
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-details[open] .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-details summary::-webkit-details-marker {
+            display: none;
+        }
+ @keyframes slideInFromTop {
+        from {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /* Add a custom animation for the category cards */
+    @keyframes slideInFromRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    /* Apply the animation to the hero text */
+    .hero-text {
+        animation: slideInFromTop 1s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Apply the animation to the category cards with a delay */
+    .category-card {
+        animation: slideInFromRight 0.7s ease-out forwards;
+        opacity: 0;
+    }
+    
+        /* Custom blue shadow for the product cards, now lighter */
+        .shadow-custom-blue {
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+        }
+        
+        /* --- Animation for the main grid container --- */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Class to apply the main container animation */
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+
+        /* --- Animations for individual cards --- */
+        @keyframes card-slide-from-bottom {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-slide-from-top {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-slide-from-left-bottom {
+            from { opacity: 0; transform: translate(-100px, 50px); }
+            to { opacity: 1; transform: translate(0, 0); }
+        }
+
+        @keyframes card-slide-from-right {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes card-slide-from-left {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Classes to apply the specific animations with a faster duration */
+        .animate-card-from-bottom { animation: card-slide-from-bottom 0.5s ease-out forwards; }
+        .animate-card-from-top { animation: card-slide-from-top 0.5s ease-out forwards; }
+        .animate-card-from-left-bottom { animation: card-slide-from-left-bottom 0.5s ease-out forwards; }
+        .animate-card-from-right { animation: card-slide-from-right 0.5s ease-out forwards; }
+        .animate-card-from-left { animation: card-slide-from-left 0.5s ease-out forwards; }
+
+        /* Initial state of the product card before the animation */
+        .product-card-initial {
+            opacity: 0;
+        }
+        
+        /* --- New animations for the whole page sections --- */
+        @keyframes fade-in-down {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-down {
+            animation: fade-in-down 0.8s ease-out forwards;
+        }
+
+        /* Initial state for page sections */
+        .page-section-initial {
+            opacity: 0;
+        }
+
+      /* Custom blue shadow for the product cards, now lighter */
+        .shadow-custom-blue {
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+        }
+        
+        /* --- Animation for the main grid container --- */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Class to apply the main container animation */
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+
+        /* --- Animations for individual cards --- */
+        @keyframes card-slide-from-bottom {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-slide-from-top {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes card-slide-from-left-bottom {
+            from { opacity: 0; transform: translate(-100px, 50px); }
+            to { opacity: 1; transform: translate(0, 0); }
+        }
+
+        @keyframes card-slide-from-right {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes card-slide-from-left {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Classes to apply the specific animations with a faster duration */
+        .animate-card-from-bottom { animation: card-slide-from-bottom 0.5s ease-out forwards; }
+        .animate-card-from-top { animation: card-slide-from-top 0.5s ease-out forwards; }
+        .animate-card-from-left-bottom { animation: card-slide-from-left-bottom 0.5s ease-out forwards; }
+        .animate-card-from-right { animation: card-slide-from-right 0.5s ease-out forwards; }
+        .animate-card-from-left { animation: card-slide-from-left 0.5s ease-out forwards; }
+
+        /* Initial state of the product card before the animation */
+        .product-card-initial {
+            opacity: 0;
+        }
+        
+        /* --- New animations for the whole page sections --- */
+        @keyframes fade-in-down {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-down {
+            animation: fade-in-down 0.8s ease-out forwards;
+        }
+
+        /* Initial state for page sections */
+        .page-section-initial {
+            opacity: 0;
+        }
+
+        /* New custom CSS for the product card design with hover animation */
+        .new-product-card {
+            width: 260px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            background-color: white;
+            position: relative;
+            /* Increased transition duration for a smoother effect */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Hover animation for the product card, made more prominent */
+        .new-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .new-product-image {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .new-product-image img {
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover animation for the image inside the card */
+        .new-product-card:hover .new-product-image img {
+            transform: scale(1.05);
+        }
+
+        .new-tag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #00bfff;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 8px;
+            border-radius: 0 0 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hover animation for the new tag */
+        .new-product-card:hover .new-tag {
+            background-color: #0077B6;
+        }
+
+        /* Updated clip-path for a larger curve */
+        .new-product-details {
+            background-color: #bde9f7;
+            border-radius: 0 0 12px 12px;
+            /* Changed padding to remove padding from the bottom */
+            padding: 15px 20px 0;
+            clip-path: path("M0,0 H160 Q190,0 190,25 Q190,50 220,50 H260 V100 H0 Z");
+        }
+
+        .new-product-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin: 0 0 5px 0;
+        }
+
+        .stars {
+            font-size: 16px;
+            color: gold;
+            /* margin: 5px 0; */
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: gray;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        /* Polished Buy Button styles */
+        .buy-btn {
+            position: absolute;
+            right: 6px;
+            bottom: 35px; /* Adjusted bottom position for better alignment */
+            background: linear-gradient(to right, #00B4D8, #0077B6);
+            color: BLACK;
+            font-weight: bold;
+            border-radius: 20px;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-size: 14px;
+            z-index: 5;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }

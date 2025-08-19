@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="products-container">
+    {% for product in products %}
+    <div class="new-product-card product-card-initial">
+        <div class="new-product-image">
+            {% if product.is_new %}
+            <span class="new-tag">NEW</span>
+            {% endif %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        </div>
+        <a href="{% url 'checkout' product_id=product.id %}" class="buy-btn">Buy</a>
+
+        <div class="new-product-details">
+            <h2 class="new-product-title">{{ product.name }}</h2>
+            <div class="stars">
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <div>
+                {% if product.old_price %}
+                <span class="old-price">MRP ₹{{ product.old_price }}</span>
+                {% endif %}
+                <span class="price">Price ₹{{ product.price }}</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
